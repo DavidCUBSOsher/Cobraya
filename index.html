@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CobraYa · Cobrá por SINPE sin revisar el banco a mano</title>
+<meta name="description" content="CobraYa: asistente para el WhatsApp de tu negocio que atiende, arma el pedido y confirma cada SINPE con el correo de tu banco. Frena comprobantes falsos. Probalo 7 días gratis.">
+<meta property="og:title" content="CobraYa · Cobrá por SINPE sin revisar el banco a mano">
+<meta property="og:description" content="Asistente para el WhatsApp de tu negocio que confirma cada SINPE con tu banco y frena comprobantes falsos. 7 días gratis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%274%27 y=%274%27 width=%2756%27 height=%2756%27 rx=%2716%27 fill=%27%2322c55e%27 stroke=%27%230b3d22%27 stroke-width=%276%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2734%27 fill=%27white%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9fbef,#05180e);--ink:light-dark(#0b3d22,#e6fff0);--soft:light-dark(#2f5d43,#9fd1b3);--card:light-dark(#ffffff,#0b2819);--line:light-dark(#0b3d22,#2e7a50);--g:#22c55e;--deep:#0b3d22;--y:#ffd60a;--r:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,Inter,sans-serif;font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,50px)}p{margin:0}a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:900 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;border:3px solid var(--deep);box-shadow:0 5px 0 var(--deep);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.btn.g{background:var(--g);color:#fff}.btn.w{background:#fff;color:var(--deep)}.btn.y{background:var(--y);color:var(--deep)}
+.btn svg{width:22px;height:22px;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.lg{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--g);color:#fff;font:900 22px Nunito,sans-serif;border:3px solid var(--deep);box-shadow:0 3px 0 var(--deep);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid color-mix(in srgb,var(--line) 25%,transparent)}
+nav{display:flex;align-items:center;gap:22px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;font:900 24px Nunito,sans-serif;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:700}
+.links a{text-decoration:none;padding:10px 0}.links a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+nav .btn{min-height:44px;font-size:15px;padding:0 18px}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+</style>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#inicio"><span class="lg">C</span>CobraYa</a>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#demo">Demo</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn g wa" data-msg="Hola! Vi la página de CobraYa y quiero probarlo 7 días gratis." href="https://wa.me/50660307142">Probar gratis</a>
+</nav></div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;padding-block:48px 72px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 30%,transparent)}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:20px 0 0}
+.hero h1 span{background:var(--y);color:var(--deep);padding:0 .12em;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin:22px 0 30px;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.mini{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-weight:700;font-size:15px}
+.mini span{display:flex;align-items:center;gap:8px}
+.mini span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;flex:none}
+.stage{position:relative;display:grid;place-items:center}
+.blob{position:absolute;inset:6% 2%;background:var(--g);border-radius:42% 58% 55% 45%/48% 42% 58% 52%;border:3px solid var(--deep);opacity:.95}
+.phone{position:relative;width:min(100%,320px);aspect-ratio:9/16;background:#111;border-radius:40px;padding:10px;border:3px solid var(--deep);box-shadow:0 10px 0 var(--deep)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block;background:#ffe9d9}
+.snd{position:absolute;right:22px;bottom:22px;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--deep);background:var(--y);color:var(--deep);font:900 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--deep)}
+.stk{position:absolute;background:#fff;color:var(--deep);border:3px solid var(--deep);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;line-height:1.3;box-shadow:0 5px 0 var(--deep);max-width:210px}
+.stk b{display:block;font:900 18px Nunito,sans-serif}
+.stk.a{left:-4%;top:14%;transform:rotate(-4deg)}.stk.b{right:-4%;bottom:16%;transform:rotate(3deg)}
+.stk.b b{color:var(--r)}.stk.a b{color:#16a34a}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:28px}.stk.a{left:0}.stk.b{right:0}}
+@media(max-width:420px){.stk{font-size:12px;max-width:160px;padding:8px 10px}.stk b{font-size:15px}}
+</style>
+<main id="inicio" class="wrap hero">
+  <div>
+    <span class="tag"><i></i>Para negocios que venden por WhatsApp en Costa Rica</span>
+    <h1>Cobrá por SINPE <span>sin revisar el banco</span> a mano</h1>
+    <p class="lead">CobraYa es un asistente en el WhatsApp de tu negocio. Atiende al cliente, arma el pedido y compara cada comprobante con el correo de tu banco. Si el pago entró, te avisa para que despachés. Si es falso, lo frena.</p>
+    <div class="cta">
+      <a class="btn g wa" data-msg="Hola! Vi la página de CobraYa y quiero probarlo 7 días gratis." href="https://wa.me/50660307142"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.2-.2z"/></svg>Probar 7 días gratis</a>
+      <a class="btn w" href="#demo">Probar la demo</a>
+    </div>
+    <div class="mini"><span>Te lo dejamos configurado</span><span>Sin costo de instalación</span><span>Sin contrato</span></div>
+  </div>
+  <div class="stage">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="phone">
+      <video id="vid" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: Doña Rosa y CobraYa"></video>
+      <button class="snd" id="snd" type="button">Activar sonido</button>
+    </div>
+    <div class="stk a" aria-hidden="true"><b>✅ ₡12.500</b>Confirmado con el banco</div>
+    <div class="stk b" aria-hidden="true"><b>🚨 Frenado</b>Comprobante editado</div>
+  </div>
+</main>
+
+<style>
+.pain{background:var(--deep);color:#e6fff0;padding:80px 0;border-block:3px solid var(--deep)}
+.pain h2{max-width:16em}
+.pain .sub{color:#9fd1b3;font-size:18px;margin-top:14px;max-width:38em}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.pc{background:#0f4a2a;border:3px solid #1f7a48;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.bub{align-self:flex-start;background:#fff;color:#111;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:15px;max-width:92%;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.bub small{display:block;color:#667781;font-size:12px;text-align:right}
+.pc h3{font-size:24px}.pc p{color:#b9e3c9}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="pain"><div class="wrap">
+  <h2>Vender por WhatsApp es fácil. Cobrar es lo que cansa.</h2>
+  <p class="sub">Cada venta trae tres trabajos que nadie te paga.</p>
+  <div class="pgrid" id="pains"></div>
+</div></section>
+
+<style>
+#como{padding:88px 0}
+#como .sub{color:var(--soft);font-size:18px;margin-top:14px;max-width:36em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px;position:relative}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:28px;border-top:4px dashed var(--line);opacity:.5}
+.sp{position:relative;display:flex;flex-direction:column;gap:14px}
+.dot{width:58px;height:58px;border-radius:18px;background:var(--y);color:var(--deep);display:grid;place-items:center;border:3px solid var(--deep);box-shadow:0 4px 0 var(--deep)}
+.dot svg{width:28px;height:28px}
+.sp h3{font-size:22px}.sp p{color:var(--soft)}
+.msg{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;white-space:pre-line}
+.msg.out{background:light-dark(#d9fdd3,#123d26)}
+.msg em{font-style:normal;font-size:12px;color:var(--soft);display:block;margin-bottom:4px;font-weight:700}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="como"><div class="wrap">
+  <h2>Del “¿tienen queque?” al pago confirmado, sin que tocás el banco</h2>
+  <p class="sub">Así se ve una venta con CobraYa, contada con los mensajes reales que manda.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+#demo{background:var(--g);padding:88px 0;border-block:3px solid var(--deep);color:var(--deep)}
+#demo h2{color:#fff;text-shadow:0 3px 0 var(--deep)}
+#demo .sub{font-size:18px;margin-top:14px;font-weight:500;max-width:36em}
+.dgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.ph{background:#111;border-radius:36px;padding:9px;border:3px solid var(--deep);box-shadow:0 8px 0 var(--deep)}
+.ph-top{display:flex;align-items:center;gap:10px;background:#008069;color:#fff;padding:12px 14px;border-radius:28px 28px 0 0}
+.ph-top b{display:block;font-size:15px;line-height:1.2}.ph-top small{opacity:.8;font-size:12px}
+.ph-top .lg{width:34px;height:34px;font-size:18px;border-width:2px;box-shadow:none;border-radius:50%}
+.chat{height:430px;overflow-y:auto;background:#efeae2;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4;color:#111b21}
+.m{max-width:86%;padding:7px 10px;border-radius:10px;white-space:pre-line;animation:in .25s;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.m.c{align-self:flex-end;background:#d9fdd3}.m.b{align-self:flex-start;background:#fff}
+.m.img{align-self:flex-end;background:#d9fdd3;padding:5px}
+.comp{background:#fff;border:1px solid #cfd8dc;border-radius:6px;padding:10px;font-size:12px;width:180px}
+.comp b{font-size:17px;display:block}
+.typing{align-self:flex-start;background:#fff;color:#667781;padding:7px 12px;border-radius:10px;font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ph-in{display:flex;gap:6px;background:#f0f2f5;padding:8px;border-radius:0 0 28px 28px}
+.ph-in input{flex:1;min-height:44px;border-radius:22px;border:0;padding:0 14px;font:16px Inter,sans-serif;background:#fff;color:#111}
+.ph-in button{width:44px;height:44px;border-radius:50%;border:0;background:#00a884;color:#fff;cursor:pointer;display:grid;place-items:center}
+.ctrl{display:flex;flex-direction:column;gap:16px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cases button{min-height:64px;border-radius:16px;border:3px solid var(--deep);background:#fff;color:var(--deep);font:800 16px Nunito,sans-serif;text-align:left;padding:10px 14px;cursor:pointer;box-shadow:0 4px 0 var(--deep);display:flex;flex-direction:column;gap:2px}
+.cases button small{font:500 13px Inter,sans-serif;color:#2f5d43}
+.cases button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.owner{background:var(--deep);color:#e6fff0;border-radius:20px;padding:18px;border:3px solid var(--deep)}
+.owner h3{font-size:18px;margin-bottom:12px}
+.log{display:flex;flex-direction:column;gap:8px;font-size:14px;max-height:220px;overflow-y:auto}
+.log div{padding:9px 12px;border-radius:12px;background:#0f4a2a;border-left:5px solid #2e7a50}
+.log .ok{border-color:var(--g)}.log .no{border-color:var(--r)}.log .bk{border-color:var(--y)}
+.note{font-size:13px}
+@media(max-width:780px){.dgrid{grid-template-columns:1fr}.ph{max-width:360px;width:100%;margin:0 auto}}
+@media(max-width:420px){.cases{grid-template-columns:1fr}}
+</style>
+<section id="demo"><div class="wrap">
+  <h2>Probalo vos mismo</h2>
+  <p class="sub">Escribí como si fueras un cliente, o tocá un caso. A la derecha ves lo que le llega al dueño.</p>
+  <div class="dgrid">
+    <div class="ph">
+      <div class="ph-top"><span class="lg">R</span><div><b>Queques Doña Rosa</b><small>asistente CobraYa · en línea</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="ph-in" id="f"><input id="t" placeholder="Escribí tu pedido…" autocomplete="off" aria-label="Mensaje"><button aria-label="Enviar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></button></form>
+    </div>
+    <div class="ctrl">
+      <div class="cases">
+        <button data-s="real">Pago real<small>El SINPE sí entró al banco</small></button>
+        <button data-s="falso">Comprobante editado<small>Mismo monto, referencia falsa</small></button>
+        <button data-s="reuso">Comprobante reusado<small>Uno viejo que ya se usó</small></button>
+        <button id="mandar">Mandar mi comprobante<small>Después de escribir tu pedido</small></button>
+      </div>
+      <div class="owner"><h3>Lo que te llega a vos</h3><div class="log" id="log"><div>Tocá un caso o escribí en el chat.</div></div></div>
+      <p class="note">Negocio, precios y pagos de ejemplo. En tu negocio, CobraYa revisa el correo de notificación de tu banco y te avisa por WhatsApp.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.panel{padding:88px 0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.panel .sub{color:var(--soft);font-size:18px;margin:16px 0 26px}
+.cmds{display:grid;gap:10px}
+.cmds div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:12px 16px;background:var(--card);border:2px solid var(--line);border-radius:14px}
+.cmds code{font:800 15px Nunito,sans-serif;background:var(--y);color:var(--deep);padding:2px 10px;border-radius:8px;white-space:nowrap}
+.own{background:#efeae2;border:3px solid var(--deep);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 0 var(--deep);color:#111b21;font-size:15px;line-height:1.45}
+.own .m{max-width:90%;animation:none}
+.own .lab{font-size:12px;color:#54656f;text-align:center;font-weight:700}
+@media(max-width:860px){.pg{grid-template-columns:1fr}}
+</style>
+<section class="panel"><div class="wrap pg">
+  <div>
+    <h2>Y lo manejás desde el mismo WhatsApp</h2>
+    <p class="sub">Sin apps nuevas ni contraseñas. Le escribís al asistente y te responde con tus números.</p>
+    <div class="cmds" id="cmds"></div>
+  </div>
+  <div class="own" aria-label="Ejemplo de chat del dueño">
+    <div class="lab">Ejemplo · chat del dueño con su asistente</div>
+    <div class="m c">VENTAS</div>
+    <div class="m b">📊 Ventas de hoy
+✅ 9 confirmadas · ₡96.500
+⏳ 1 pendiente de confirmar
+🚨 1 comprobante frenado</div>
+    <div class="m c">PRECIO P1 13000</div>
+    <div class="m b">Listo ✅ Queque de chocolate ahora cuesta ₡13.000.</div>
+    <div class="m b">✅ Venta confirmada con el banco: ₡9.000 de Carlos V. Ya podés despachar.</div>
+  </div>
+</div></section>
+
+<style>
+.para{padding:0 0 88px}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.tags span{padding:12px 18px;border-radius:999px;background:var(--card);font-weight:700;border:2px solid var(--line)}
+.tags span:nth-child(3n+1){background:var(--y);color:var(--deep);border-color:var(--deep)}
+</style>
+<section class="para"><div class="wrap">
+  <h2>Hecho para el que vende por WhatsApp</h2>
+  <div class="tags" id="tags"></div>
+</div></section>
+
+<style>
+#precios{background:var(--card);padding:88px 0;border-block:3px solid var(--line)}
+#precios .sub{color:var(--soft);font-size:18px;margin-top:14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.plan{position:relative;background:var(--bg);border:3px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 var(--line)}
+.plan.top{background:var(--deep);color:#e6fff0;border-color:var(--deep)}
+.plan .badge{position:absolute;top:-16px;right:22px;background:var(--y);color:var(--deep);border:3px solid var(--deep);border-radius:999px;padding:3px 14px;font:900 14px Nunito,sans-serif}
+.plan h3{font-size:26px}
+.plan .pr{font:900 46px Nunito,sans-serif;line-height:1}.plan .pr small{font:600 16px Inter,sans-serif;opacity:.75}
+.plan .for{opacity:.8}
+.plan ul{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:20px;height:20px;margin-top:3px;border-radius:50%;flex:none;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+.plan .btn{margin-top:auto}
+.plan.fd{background:var(--y);color:var(--deep);border-color:var(--deep);box-shadow:0 6px 0 var(--deep)}
+.plan.fd .big{font:900 64px Nunito,sans-serif;line-height:.95}
+.plan.fd p{font-weight:500}
+@media(max-width:980px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan.fd{grid-column:1/-1}}
+@media(max-width:640px){.plans{grid-template-columns:1fr}}
+</style>
+<section id="precios"><div class="wrap">
+  <h2>Precios claros. La primera semana va por nuestra cuenta.</h2>
+  <p class="sub">7 días gratis con tu catálogo y tus clientes reales. Sin costo de instalación y sin contrato.</p>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<style>
+#preguntas{padding:88px 0}
+#preguntas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:start}
+#preguntas .side p{color:var(--soft);font-size:18px;margin:16px 0 24px}
+.faq{display:grid;gap:12px}
+@media(min-width:901px){#preguntas .side{position:sticky;top:100px}}
+@media(max-width:900px){#preguntas .wrap{grid-template-columns:1fr;gap:28px}}
+.faq details{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font:900 19px Nunito,sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--deep);display:grid;place-items:center;font-size:22px;border:2px solid var(--deep)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 20px;color:var(--soft);max-width:44em}
+</style>
+<section id="preguntas"><div class="wrap">
+  <div class="side"><h2>Preguntas frecuentes</h2><p>¿Tenés otra duda? Escribinos y te respondemos rápido.</p><a class="btn g wa" data-msg="Hola! Tengo una pregunta sobre CobraYa." href="https://wa.me/50660307142">Escribir por WhatsApp</a></div>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<style>
+#contacto{background:var(--g);color:var(--deep);padding:88px 0;border-top:3px solid var(--deep)}
+#contacto .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+#contacto h2{color:#fff;text-shadow:0 3px 0 var(--deep)}
+#contacto p{font-size:18px;font-weight:500;margin-top:16px}
+#cf{display:grid;gap:10px;background:#fff;padding:24px;border-radius:24px;border:3px solid var(--deep);box-shadow:0 8px 0 var(--deep)}
+#cf label{font-weight:700;font-size:14px}
+#cf input{min-height:50px;border-radius:12px;border:2px solid #b7cfc0;padding:0 14px;font:16px Inter,sans-serif;color:#111;background:#fff}
+#cf .btn{margin-top:6px}
+#ok{font-weight:700;min-height:1.6em}
+#ok a{color:#0a7a3c}
+footer{background:var(--deep);color:#b9e3c9;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer .brand{color:#fff;font-size:20px}
+@media(max-width:820px){#contacto .wrap{grid-template-columns:1fr}}
+</style>
+<section id="contacto"><div class="wrap">
+  <div>
+    <h2>Probalo 7 días gratis en tu negocio</h2>
+    <p>Contanos qué vendés y te lo dejamos funcionando con tu catálogo. Si preferís, escribinos directo al WhatsApp 6030-7142 o por DM.</p>
+  </div>
+  <form id="cf">
+    <label for="n">Nombre del negocio</label><input id="n" required autocomplete="organization">
+    <label for="q">¿Qué vendés?</label><input id="q" required placeholder="Ej.: queques, ropa, almuerzos">
+    <button class="btn g">Pedir mi prueba por WhatsApp</button>
+    <div id="ok" aria-live="polite"></div>
+  </form>
+</div></section>
+<footer><div class="wrap">
+  <a class="brand" href="#inicio"><span class="lg">C</span>CobraYa</a>
+  <span>Hecho en Costa Rica por David Cubero</span>
+  <span>WhatsApp <a href="https://wa.me/50660307142">6030-7142</a></span>
+  <span>david.cubero.soto@gmail.com</span>
+</div></footer>
+
+<script>
+{
+const WA = "50660307142";
+const fmt = n => "₡" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const waUrl = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.querySelectorAll("a.wa").forEach(a => a.href = waUrl(a.dataset.msg));
+
+// sonido del video
+const vid = $("vid"), snd = $("snd");
+snd.addEventListener("click", () => {
+  vid.muted = !vid.muted;
+  if (!vid.muted) { vid.currentTime = 0; vid.play().catch(() => {}); }
+  snd.textContent = vid.muted ? "Activar sonido" : "Silenciar";
+});
+
+$("pains").innerHTML = [
+  ["¿Ya le llegó mi SINPE?", "10:42 a. m.", "Revisás cada pago a mano", "Abrís el banco, buscás el correo y comparás la referencia. Treinta veces al día."],
+  ["Ya le pagué, ahí le mandé la foto 🙏", "3:15 p. m.", "Un comprobante editado te deja sin plata", "El monto calza y se ve real, pero ese pago nunca entró. Y el pedido ya salió."],
+  ["¿Cuánto cuesta el queque? ¿Y a dónde le pago?", "9:03 p. m.", "Respondés lo mismo todo el día", "Precios, menú, número de SINPE, sumar el pedido. Mientras tanto, no estás cocinando ni despachando."]
+].map(([b, h, t, p]) => `<div class="pc"><div class="bub">${b}<small>${h}</small></div><h3>${t}</h3><p>${p}</p></div>`).join("");
+
+const IC = {
+  chat: '<path d="M4 4h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  rec: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>',
+  ok: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+$("steps").innerHTML = [
+  ["chat", "El cliente escribe", "A cualquier hora, al WhatsApp de tu negocio.", "", "Hola, ¿tienen queque de chocolate?"],
+  ["list", "El asistente arma el pedido", "Manda tu menú, suma el total y pasa tu número de SINPE.", "out", "Su pedido: 1 queque de chocolate\nTotal: ₡12.500\nSINPE al 8888-1234 (Rosa J.) 📲"],
+  ["rec", "El cliente paga", "Hace el SINPE y manda la foto del comprobante.", "", "📄 Comprobante SINPE ₡12.500"],
+  ["ok", "CobraYa lo compara con tu banco", "Si calza con el correo del banco, la venta se confirma sola.", "out", "<em>Te llega a vos</em>✅ Venta confirmada: ₡12.500. Ya podés despachar."]
+].map(([i, h, p, c, m]) => `<div class="sp"><div class="dot"><svg viewBox="0 0 24 24">${IC[i]}</svg></div><h3>${h}</h3><p>${p}</p><div class="msg ${c}">${m}</div></div>`).join("");
+
+$("cmds").innerHTML = [
+  ["VENTAS", "Resumen de lo que vendiste hoy"],
+  ["PENDIENTES", "Pagos que faltan por confirmar"],
+  ["PRECIO P1 13000", "Cambiás un precio en un segundo"],
+  ["AGREGAR 5000 Pan casero", "Sumás un producto nuevo"],
+  ["SINPE 8888-1234 María", "Cambiás el número y el titular"],
+  ["Foto + MENU", "Actualizás el menú con una foto o PDF"]
+].map(([c, d]) => `<div><code>${c}</code><span>${d}</span></div>`).join("");
+
+$("tags").innerHTML = ["Repostería y queques por encargo", "Sodas y almuerzos con express", "Tiendas de ropa en Instagram", "Ropa deportiva", "Floristerías", "Comida rápida", "Barberías y salones", "Emprendimientos desde la casa"].map(t => `<span>${t}</span>`).join("");
+
+const msgPlan = n => `Hola! Quiero probar CobraYa, el plan ${n}.`;
+$("plans").innerHTML = [
+  ["Básico", "₡9.900", "Para empezar a cobrar sin estrés", ["Asistente con tu menú, fotos y precios", "Toma el pedido y suma el total", "Te pregunta si llegó el SINPE antes de despachar", "Panel de ventas en tu WhatsApp"], 0],
+  ["Pro", "₡17.900", "Para el que vende todos los días", ["Todo lo del Básico", "Confirmación automática con el correo de tu banco", "Alerta de comprobante falso o repetido", "Te hacemos los cambios de menú y precios"], 1]
+].map(([n, p, s, l, top]) => `<div class="plan${top ? " top" : ""}">${top ? '<span class="badge">El más completo</span>' : ""}<h3>${n}</h3><div class="pr">${p} <small>/ mes</small></div><div class="for">${s}</div><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul><a class="btn ${top ? "y" : "g"}" href="${waUrl(msgPlan(n))}">Probar ${n} 7 días gratis</a></div>`).join("") + `<div class="plan fd"><h3>Precio fundador</h3><div class="big">₡7.900</div><p>al mes, fijo por 6 meses, para los <b>primeros 3 negocios</b> que se suman.</p><a class="btn w" href="${waUrl("Hola! Quiero el precio fundador de CobraYa.")}">Quiero el precio fundador</a></div>`;
+
+$("faq").innerHTML = [
+  ["¿Tengo que configurar algo?", "No. Nos mandás tu menú o catálogo, tus precios y tu número de SINPE, y te dejamos el asistente funcionando. Después podés cambiar precios y productos vos mismo desde WhatsApp."],
+  ["¿Con qué bancos funciona?", "La confirmación automática lee el correo que tu banco te manda cuando entra un SINPE. Si tu banco te avisa por correo, funciona. Si no, el asistente te pregunta a vos si el pago llegó antes de confirmar la venta."],
+  ["¿Cómo sabe si un comprobante es falso?", "Compara el monto y la referencia del comprobante con el correo del banco. Si la referencia no aparece, o ese comprobante ya se usó en otro pedido, frena la venta y te avisa para que no despachés."],
+  ["¿Se conecta a mi número de WhatsApp?", "Sí, funciona en el WhatsApp de tu negocio. En la prueba te explicamos las opciones para conectarlo y elegís la que te sirva."],
+  ["¿Qué pasa si el cliente pregunta algo que el asistente no sabe?", "Te avisa para que le contestés vos, y vos seguís la conversación desde el mismo chat."],
+  ["¿Es factura electrónica?", "No. CobraYa le manda al cliente un comprobante de compra con número de pedido, pero no es una factura electrónica de Hacienda."],
+  ["¿Hay contrato o permanencia?", "No. Probás 7 días gratis y, si te sirve, seguís mes a mes. Si no, no pagás nada."],
+  ["¿Qué hacen con los datos de mis clientes?", "Solo se usan para atender tus pedidos y confirmar pagos, y no los vendemos. Cualquier consulta: david.cubero.soto@gmail.com."]
+].map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+// ---------- Demo ----------
+const chat = $("chat"), log = $("log");
+const CAT = [{n:"Queque de chocolate",k:"queque",p:12500},{n:"Docena de cupcakes",k:"cupcake",p:9000},{n:"Tres leches",k:"tres leches",p:2500}];
+const banco = [{monto:34000,ref:"20261212153400123456",de:"Ana Lucía M."},{monto:2500,ref:"20261212151000998877",de:"Carlos V."},{monto:12500,ref:"20261212160100445566",de:"Sofía R."}];
+let usadas = new Set(), pedido = null, cola = Promise.resolve();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function add(cls, html){ const d = document.createElement("div"); d.className = "m " + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }
+function apunte(cls, txt){ if (log.firstChild && !log.firstChild.className) log.innerHTML = ""; const d = document.createElement("div"); d.className = cls; d.textContent = txt; log.prepend(d); }
+async function bot(txt){ const ty = document.createElement("div"); ty.className = "typing"; ty.textContent = "escribiendo…"; chat.appendChild(ty); chat.scrollTop = chat.scrollHeight; await wait(650); ty.remove(); add("b", esc(txt)); }
+const NUM = {un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5};
+function entender(txt){
+  const s = txt.toLowerCase(), items = [];
+  for (const p of CAT){
+    const m = s.match(new RegExp("(\\d+|un|una|uno|dos|tres|cuatro|cinco)\\s+(?:\\w+\\s+){0,2}" + p.k));
+    if (m || s.includes(p.k)) items.push({...p, c: m ? (NUM[m[1]] || +m[1]) : 1});
+  }
+  return items;
+}
+async function responder(txt){
+  const items = entender(txt);
+  if (items.length){
+    const total = items.reduce((a, i) => a + i.p * i.c, 0);
+    pedido = {items, total};
+    apunte("bk", `🛒 Pedido nuevo: ${fmt(total)}`);
+    return bot(`Listo, su pedido:\n${items.map(i => `• ${i.c} x ${i.n}`).join("\n")}\nTotal: ${fmt(total)}\n\nHaga el SINPE al 8888-1234 (Rosa Jiménez) y me manda la foto del comprobante 📲`);
+  }
+  if (/hola|buenas|pura vida|tienen|precio|men[uú]/.test(txt.toLowerCase())) return bot(`¡Hola! Bienvenid@ a Queques Doña Rosa 🙌 Hoy tenemos:\n${CAT.map(p => `• ${p.n} ${fmt(p.p)}`).join("\n")}\n¿Qué le apunto?`);
+  return bot("Con gusto 🙌 ¿Qué producto y cuántos le apunto?");
+}
+function verificar(c){
+  if (usadas.has(c.ref)) return {e:"NO", m:"ese comprobante ya se usó en otro pedido"};
+  const n = banco.find(b => b.ref === c.ref && b.monto === c.monto);
+  if (n) return {e:"OK", n};
+  if (banco.some(b => b.monto === c.monto)) return {e:"NO", m:"el monto calza pero la referencia no está en el banco"};
+  return {e:"NO", m:"el banco no registra ese pago"};
+}
+async function comprobante(c){
+  add("img", `<div class="comp">SINPE Móvil ✔<b>${fmt(c.monto)}</b>Ref. ${esc(c.ref)}<br>${esc(c.banco)}</div>`);
+  if (!pedido) return bot("Recibí la imagen 👍 pero todavía no tenemos un pedido abierto. ¿Qué le apunto?");
+  apunte("bk", "🔎 Revisando el comprobante con el correo del banco…");
+  await wait(900);
+  const r = verificar(c);
+  if (r.e === "OK"){
+    usadas.add(r.n.ref);
+    const num = "CY-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    apunte("ok", `✅ Venta confirmada con el banco: ${fmt(r.n.monto)} de ${r.n.de}. Ya podés despachar.`);
+    await bot(`✅ ¡Pago confirmado! ${fmt(r.n.monto)}`);
+    await bot(`🧾 Comprobante de compra N° ${num}`);
+    pedido = null;
+    return bot("¡Gracias por su compra! 🙌");
+  }
+  apunte("no", `🚨 Frenado: ${r.m}. No despachés.`);
+  return bot("Mmm, todavía no vemos ese pago reflejado en el banco 🤔 Si lo acaba de hacer, espere unos minutos. Ya le avisé a la encargada.");
+}
+async function cliente(txt){ add("c", esc(txt)); await wait(300); await responder(txt); }
+const CASOS = {
+  real: async () => { await cliente("Hola pura vida"); await cliente("Quiero 2 queques y una docena de cupcakes"); await wait(500); await comprobante({monto:34000, ref:"20261212153400123456", banco:"BAC Credomatic"}); },
+  falso: async () => { await cliente("Buenas, ocupo 3 queques"); await wait(500); await comprobante({monto:37500, ref:"20261212155599999999", banco:"Banco Nacional"}); },
+  reuso: async () => { usadas.add("20261212153400123456"); await cliente("Hola, quiero 2 queques y 1 docena de cupcakes"); await wait(500); await comprobante({monto:34000, ref:"20261212153400123456", banco:"BAC Credomatic"}); }
+};
+const enCola = fn => { cola = cola.then(fn).catch(() => {}); };
+document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => enCola(async () => { chat.innerHTML = ""; pedido = null; await CASOS[b.dataset.s](); })));
+$("mandar").addEventListener("click", () => enCola(async () => {
+  if (!pedido) await cliente("Quiero 1 queque");
+  const real = banco.find(b => b.monto === pedido.total && !usadas.has(b.ref));
+  await comprobante(real ? {monto:real.monto, ref:real.ref, banco:"BAC Credomatic"} : {monto:pedido.total, ref:"2026121216" + String(Math.random()).slice(2, 12), banco:"BCR"});
+}));
+$("f").addEventListener("submit", e => { e.preventDefault(); const t = $("t"), v = t.value.trim(); if (!v) return; t.value = ""; enCola(() => cliente(v)); });
+enCola(() => bot("¡Hola! Soy el asistente de Queques Doña Rosa 🙌 Escribime tu pedido o tocá un caso de prueba."));
+
+$("cf").addEventListener("submit", e => {
+  e.preventDefault();
+  const url = waUrl(`Hola! Quiero probar CobraYa. Negocio: ${$("n").value}. Vendo: ${$("q").value}`);
+  $("ok").innerHTML = `Listo. <a href="${url}">Abrir WhatsApp y enviar ➜</a>`;
+});
+}
+</script>
+</body>
+</html>
