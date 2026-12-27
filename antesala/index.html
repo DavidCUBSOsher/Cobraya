@@ -42,6 +42,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <section id="obra" aria-label="Una casa se construye desde su plano"><div id="fijo"><canvas id="cv" role="img" aria-label="Lote vacío donde aparece el plano y luego se levanta la casa"></canvas>
 <div id="dice"><h1 id="tit" aria-live="off"><span>Esta casa todavía no existe.</span></h1><div id="lado"><p id="sub">Baje para construirla.</p></div></div></div></section>
 <style>
+.marca{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:clamp(250px,44vw,560px);height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
 #dentro{position:relative;height:100vh;height:100svh;background:#1b1712;color:#fff;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
 #dentro .p{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 28px;background:linear-gradient(transparent,rgba(12,10,8,.78));display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;pointer-events:none}
@@ -50,7 +51,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 #cua button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0;color:#fff;font-weight:400}#cua button[aria-pressed=true]{border-color:#fff;font-weight:600}
 @media(max-width:700px){#dentro .p{padding:80px 18px 20px}}
 </style>
-<section id="dentro"><canvas id="gl" tabindex="0" role="img" aria-label="Vista 360 del interior. Arrastre o use las flechas para mirar."></canvas>
+<section id="dentro"><canvas id="gl" tabindex="0" role="img" aria-label="Vista 360 del interior. Arrastre o use las flechas para mirar."></canvas><img class="marca" src="marca.webp" alt="" draggable="false">
 <div class="p"><h2>Ahora está adentro. Arrastre para mirar.</h2><div style="max-width:100%"><div id="cua" role="group" aria-label="Cuartos"></div><button class="b" id="abre">Caminar por toda la casa</button></div></div></section>
 <style>
 #par{padding:clamp(90px,13vw,190px) 0}
