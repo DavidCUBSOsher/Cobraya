@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Antesala, casas que se recorren antes de construirse</title>
+<meta name="description" content="Convertimos los planos de su proyecto en una casa que sus clientes recorren desde el celular. Antesala, de CSX Studio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:title" content="Antesala, casas que se recorren antes de construirse"><meta property="og:description" content="Entre a una casa que todavía no existe. Recorridos 3D para vender en preventa."><meta property="og:image" content="https://davidcubsosher.github.io/Cobraya/antesala/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://davidcubsosher.github.io/Cobraya/antesala/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Crect width=%2730%27 height=%2730%27 rx=%276%27 fill=%27%232036ff%27/%3E%3Cpath d=%27M7 23V9A14 14 0 0 1 21 23M7 23L19 16%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.2%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..800&display=swap">
+<style>
+:root{color-scheme:light;--tinta:#0c1a14;--plano:#2036ff;--papel:#fff;--niebla:#e8eeea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 Geologica,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}h2{font-weight:300;font-size:clamp(34px,5.4vw,72px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--plano);outline-offset:3px}
+.m{width:min(1320px,100% - 48px);margin-inline:auto}
+.b{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border:0;background:var(--plano);color:#fff;font-weight:500;text-decoration:none;white-space:nowrap}
+.b:hover{background:#1022c9}
+@media(max-width:700px){.m{width:calc(100% - 36px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#cab{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;color:#fff;pointer-events:none;transition:color .3s}
+#cab.o{color:var(--tinta)}#cab>*{pointer-events:auto}
+#marca{display:flex;align-items:center;gap:11px;font-weight:600;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+#marca svg{width:30px;height:30px;overflow:visible}
+#cab nav a{font-weight:500;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}#cab nav a:hover{border-color:currentColor}
+#obra{height:560vh;position:relative}
+#fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#5c7d33}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fijo::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(6,18,10,.72));pointer-events:none}
+#dice{position:absolute;z-index:2;left:28px;right:28px;bottom:34px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+#dice h1{font-size:clamp(42px,8.2vw,124px);line-height:.96;letter-spacing:-.05em;font-weight:100;max-width:11ch;min-height:1.92em;display:flex;align-items:flex-end}
+#lado{flex:none;max-width:300px;padding-bottom:10px}
+@media(max-width:700px){#fijo{background:var(--papel)}#cv{height:64%}#fijo::after{display:none}#cab{padding:14px 18px}#cab nav a:first-child{display:none}
+#dice{color:var(--tinta);left:18px;right:18px;top:64%;bottom:0;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:20px 0 22px;gap:10px}#dice h1{min-height:0;font-size:clamp(40px,12.4vw,60px)}#lado{max-width:none;padding:0}}
+</style>
+<header id="cab"><a id="marca" href="#obra"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1.5 28.5H7M27 28.5h1.500"/><path id="hoja" d="M7 28.5V8.500"/><path id="arco" stroke-width="1.300" d="M7 8.500A20 20 0 0 1 27 28.5"/></svg>Antesala</a><nav><a href="#precio" style="margin-right:26px">Precio</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<section id="obra" aria-label="Una casa se construye desde su plano"><div id="fijo"><canvas id="cv" role="img" aria-label="Lote vacío donde aparece el plano y luego se levanta la casa"></canvas>
+<div id="dice"><h1 id="tit" aria-live="off"><span>Esta casa todavía no existe.</span></h1><div id="lado"><p id="sub">Baje para construirla.</p></div></div></div></section>
+<style>
+#dentro{position:relative;height:100vh;height:100svh;background:#1b1712;color:#fff;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#dentro .p{position:absolute;left:0;right:0;bottom:0;padding:90px 28px 28px;background:linear-gradient(transparent,rgba(12,10,8,.78));display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#dentro .p>*{pointer-events:auto}#dentro h2{max-width:13ch}
+#cua{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+#cua button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:11px 0;color:#fff;font-weight:400}#cua button[aria-pressed=true]{border-color:#fff;font-weight:600}
+@media(max-width:700px){#dentro .p{padding:80px 18px 20px}}
+</style>
+<section id="dentro"><canvas id="gl" tabindex="0" role="img" aria-label="Vista 360 del interior. Arrastre o use las flechas para mirar."></canvas>
+<div class="p"><h2>Ahora está adentro. Arrastre para mirar.</h2><div style="max-width:100%"><div id="cua" role="group" aria-label="Cuartos"></div><button class="b" id="abre">Caminar por toda la casa</button></div></div></section>
+<style>
+#par{padding:clamp(90px,13vw,190px) 0}
+#par .t{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 60px;align-items:end;margin-bottom:52px}
+#comp{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--plano);touch-action:pan-y;cursor:ew-resize;user-select:none}
+#comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#comp .f{clip-path:inset(0 0 0 var(--x,38%))}
+#comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#comp i{position:absolute;top:0;bottom:0;left:var(--x,38%);width:3px;margin-left:-1.500px;background:#fff;pointer-events:none}
+#comp i::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54' fill='none' stroke='%232036ff' stroke-width='3'%3E%3Cpath d='M21 18l-9 9 9 9M33 18l9 9-9 9'/%3E%3C/svg%3E")}
+#comp:has(input:focus-visible){outline:3px solid var(--tinta);outline-offset:3px}
+@media(max-width:700px){#par .t{grid-template-columns:minmax(0,1fr);margin-bottom:30px}#comp{aspect-ratio:4/5;margin-inline:-18px}}
+</style>
+<section id="par"><div class="m"><div class="t"><h2>Su comprador recibe esto. Podría recibir lo otro.</h2><p>Un plano le pide al comprador que imagine alturas, luz y materiales. Con el recorrido los ve, y llega a la reunión con preguntas concretas.</p></div>
+<div id="comp"><img src="cocina-plano.webp" alt="La cocina como dibujo de líneas" loading="lazy"><img class="f" src="cocina.webp" alt="La misma cocina terminada, con luz y materiales" loading="lazy"><i></i><input type="range" min="2" max="98" value="38" id="desl" aria-label="Comparar dibujo y resultado"></div></div></section>
+<style>
+#como{background:var(--niebla);padding:clamp(90px,12vw,170px) 0}
+#como h2{max-width:15ch;margin-bottom:clamp(44px,6vw,84px)}
+#pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
+#pasos h3{font-weight:500;font-size:clamp(23px,2.2vw,30px);line-height:1.15;letter-spacing:-.025em;margin:22px 0 10px}
+#pasos svg{width:100%;height:auto;max-width:210px;display:block;color:var(--plano)}
+@media(max-width:800px){#pasos{grid-template-columns:minmax(0,1fr);gap:54px}#pasos svg{max-width:150px}}
+</style>
+<section id="como"><div class="m"><h2>Usted pone los planos. Nosotros, la casa.</h2><div id="pasos">
+<div><svg viewBox="0 0 210 130" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 127V3h204v124h-62M115 127H3M95 3v50M95 82v45M95 82h40M165 82h42"/><path stroke-width="1.500" d="M115 127V97a30 30 0 0 1 30 30M135 82V52a30 30 0 0 1 30 30"/></svg><h3>Nos envía el plano</h3><p>Con medidas, y si las tiene, la lista de acabados y fotos del lote. Todo por correo o WhatsApp, sin reuniones presenciales.</p></div>
+<div><svg viewBox="0 0 210 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 92l104 35 100-42V45L107 87 3 52z"/><path d="M107 87v40M3 52l98-38 106 31"/><path stroke-width="1.500" d="M36 104V77l24 8v27M140 113V83l34-14v29"/></svg><h3>Levantamos la casa</h3><p>La modelamos a escala, la amueblamos y calculamos la luz como en una foto. Usted la revisa y nos dice qué ajustar.</p></div>
+<div><svg viewBox="68 0 210 130" fill="none" stroke="currentColor" stroke-width="3"><rect x="70" y="3" width="70" height="124" rx="11"/><path d="M82 100h46M92 100V54h26v46"/><path stroke-width="1.500" d="M118 54l-16 8v46l16-8M96 14h18"/></svg><h3>Recibe un enlace</h3><p>Se abre en el celular o la computadora, sin instalar nada. Lo comparte por WhatsApp, lo pone en su página o lo usa en la sala de ventas.</p></div>
+</div></div></section>
+<style>
+#precio{position:relative;color:#fff;background:#24363f}
+#precio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#precio::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(8,22,20,.86),rgba(8,22,20,.42) 70%,rgba(8,22,20,.2))}
+#precio .m{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0;gap:34px}
+#num{font-weight:200;font-size:clamp(104px,23vw,340px);line-height:.8;letter-spacing:-.075em;margin-left:-.05em}
+#precio .d{display:flex;flex-wrap:wrap;gap:24px 70px;align-items:flex-end}
+#precio strong{display:block;font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.15;letter-spacing:-.025em;margin-bottom:10px}
+#precio p{max-width:46ch}
+</style>
+<section id="precio"><img src="piscina.webp" alt="" loading="lazy"><div class="m"><p id="num">$500</p><div class="d"><p><strong>por modelo de casa</strong>Incluye el recorrido completo, las vistas 360 de cada cuarto, el plano interactivo y las imágenes para sus anuncios. Un solo pago por modelo.</p><a class="b" data-wa="Hola David, quiero cotizar un recorrido Antesala para mi proyecto.">Cotizar mi proyecto</a></div></div></section>
+<style>
+#contacto{background:var(--plano);color:#fff;padding:clamp(100px,14vw,200px) 0 40px}
+#contacto h2{max-width:14ch}
+#contacto .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 60px;margin-top:clamp(40px,6vw,80px);align-items:end}
+#contacto .q p{max-width:44ch}
+#vias a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1.500px solid rgba(255,255,255,.5);padding:20px 0;text-decoration:none;font-size:clamp(18px,1.9vw,25px);letter-spacing:-.02em;overflow-wrap:anywhere}
+#vias a:hover{border-color:#fff;font-weight:600}#vias small{font-size:16px;letter-spacing:0;font-weight:400;flex:none}
+footer{margin-top:clamp(70px,10vw,140px);font-size:14.500px;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+#contacto :focus-visible{outline-color:#fff}
+@media(max-width:800px){#contacto .q{grid-template-columns:minmax(0,1fr)}#vias a{flex-direction:column;gap:2px}}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#cfdfe8}
+dialog iframe{border:0;width:100%;height:100%;display:block}
+#cierra{position:absolute;z-index:2;left:50%;top:14px;transform:translateX(-50%);min-height:44px;padding:0 18px}
+@media(max-width:700px){#cierra{top:96px;left:18px;transform:none}}
+</style>
+<section id="contacto"><div class="m"><h2>Soy David Cubero. Mándeme un plano y empezamos.</h2><div class="q"><p>Dirijo CSX Studio, en Costa Rica. Antesala es nuestro servicio de recorridos 3D para desarrolladoras y arquitectos que venden antes de construir. Yo mismo le respondo.</p>
+<div id="vias"><a data-wa="Hola David, vi Antesala y quiero más información."><span>6030-7142</span><small>WhatsApp</small></a><a href="mailto:csxstudio.info@gmail.com?subject=Recorrido%20Antesala"><span>csxstudio.info@gmail.com</span><small>Correo</small></a></div></div>
+<footer><span>Antesala es un servicio de CSX Studio</span><span>La casa de esta página es una demostración, no está a la venta</span></footer></div></section>
+</main>
+<dialog id="dlg" aria-label="Recorrido completo"><button class="b" id="cierra">Volver al sitio</button></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,movil=()=>innerWidth<=700;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/50660307142?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+// ---- la casa se levanta con el desplazamiento
+const N=84,dir=movil()?'obra-m-':'obra-',cu=new Array(N).fill(null),cv=$('cv'),x=cv.getContext('2d');let pinta=-1,meta=0,va=0;
+const pide=async()=>{for(const p of[0,3,1,4,2,5]){try{const j=await(await fetch(dir+p+'.json')).json();await Promise.all(Object.entries(j).map(([i,s])=>new Promise(ok=>{if(cu[i])return ok();const im=new Image;im.onload=()=>{cu[i]=im;pinta=-1;ok()};im.onerror=ok;im.src='data:image/webp;base64,'+s})))}catch(e){console.warn(e)}}};
+const cerca=i=>{for(let d=0;d<N;d++){if(cu[i-d])return i-d;if(cu[i+d])return i+d}return -1};
+const mide=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;pinta=-1};addEventListener('resize',mide);
+const dib=f=>{const i=cerca(Math.round(f));if(i<0||i===pinta)return;pinta=i;const im=cu[i],W=cv.width,H=cv.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)*.5,(H-h)*.5,w,h)};
+const F=[[0,'Esta casa todavía no existe.','Baje para construirla.'],[.06,'Por ahora es un plano.','Lo que hoy recibe quien compra en preventa.'],[.25,'Nosotros la levantamos antes.','A escala, con sus medidas y acabados.'],[.80,'Ya puede entrar.','Siga bajando y pase adelante.']];let fr=-1;
+const hoja=$('hoja'),arco=$('arco');
+function cuadro(){const o=$('obra'),r=o.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));meta=t;va+=(meta-va)*(quieto?1:.14);if(Math.abs(meta-va)<.0004)va=meta;
+  if(r.bottom>0){dib(va<.24?va/.24*15:Math.min(N-1,15+(va-.24)/.68*(N-16)));let k=0;F.forEach((f,i)=>{if(va>=f[0])k=i});if(k!==fr){fr=k;$('tit').firstChild.textContent=F[k][1];$('sub').textContent=F[k][2];}
+    $('tit').style.fontWeight=Math.round(100+600*va)}
+  // la puerta del logo se abre conforme avanza
+  const a=(1-va)*Math.PI/2,px=7+20*Math.cos(a),py=28.5-20*Math.sin(a);hoja.setAttribute('d',`M7 28.5L${px.toFixed(2)} ${py.toFixed(2)}`);
+  const y=36,s=document.elementsFromPoint(40,y).find(e=>e.closest('section'))?.closest('section').id;$('cab').classList.toggle('o',s==='par'||s==='como');
+  if(gira&&vis)gl_();requestAnimationFrame(cuadro)}
+// ---- mirar adentro
+const C=[['sala','Sala',225],['comedor','Comedor',318],['cocina','Cocina',124],['master','Cuarto',126],['banop','Baño',231],['terraza','Terraza',116],['piscina','Piscina',281]];
+let gl,U={},yaw=225,pit=-6,vis=false,gira=!quieto,tx={},sel=0,ant=0,toque=false;
+const G=$('gl');
+function inicia(){gl=G.getContext('webgl');if(!gl)return;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D m;uniform vec4 c;uniform float e;
+vec3 tono(vec3 x){x*=e;x=max(x,0.);vec3 a=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);return clamp(a,0.,1.);}
+void main(){vec3 d=normalize(vec3(v.x*c.x,v.y*c.y,-1.));float cp=cos(c.w),sp=sin(c.w);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);float cy=cos(c.z),sy=sin(c.z);d=vec3(d.x*cy-d.z*sy,d.y,d.x*sy+d.z*cy);
+vec2 u=vec2(fract(atan(d.x,-d.z)*.15915494+.5),acos(clamp(d.y,-1.,1.))*.31830989);vec3 t=pow(texture2D(m,u).rgb,vec3(2.2))*4.;gl_FragColor=vec4(pow(tono(t),vec3(.4545)),1.);}`));
+  gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');const l=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);U={c:gl.getUniformLocation(p,'c'),e:gl.getUniformLocation(p,'e')};elige(0)}
+function elige(i){sel=i;yaw=C[i][2];pit=-6;[...$('cua').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(tx[i]){gl_();return}const im=new Image;im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);let s=im;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(im.width>mx){s=document.createElement('canvas');s.width=mx;s.height=mx/2;s.getContext('2d').drawImage(im,0,0,mx,mx/2)}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);tx[i]=t;if(sel===i)gl_()};im.src='tour/foto-'+C[i][0]+'.webp'}
+function gl_(){if(!gl||!tx[sel])return;const n=performance.now();if(gira){yaw+=Math.min(50,n-ant)*.0035}ant=n;const d=Math.min(devicePixelRatio||1,2),w=G.clientWidth*d|0,h=G.clientHeight*d|0;if(G.width!==w||G.height!==h){G.width=w;G.height=h}gl.viewport(0,0,w,h);const f=Math.tan((w<h?84:58)*Math.PI/360);gl.bindTexture(gl.TEXTURE_2D,tx[sel]);gl.uniform4f(U.c,f*w/h,f,(yaw)*Math.PI/180,pit*Math.PI/180);gl.uniform1f(U.e,sel>4?.62:1.45);gl.drawArrays(gl.TRIANGLES,0,3)}
+$('cua').innerHTML=C.map((c,i)=>`<button data-i="${i}" aria-pressed="${!i}">${c[1]}</button>`).join('');$('cua').onclick=e=>{const b=e.target.closest('button');if(b){gira=false;elige(+b.dataset.i)}};
+let q=null;G.onpointerdown=e=>{q=[e.clientX,e.clientY];G.setPointerCapture(e.pointerId);gira=false};G.onpointermove=e=>{if(!q)return;const k=.13*(innerWidth<innerHeight?1.4:1);yaw-=(e.clientX-q[0])*k;pit=Math.max(-70,Math.min(70,pit+(e.clientY-q[1])*k));q=[e.clientX,e.clientY];gl_()};G.onpointerup=G.onpointercancel=()=>q=null;
+G.onkeydown=e=>{const k={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];if(!k)return;e.preventDefault();gira=false;yaw+=k[0];pit=Math.max(-70,Math.min(70,pit+k[1]));gl_()};
+const ojo=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!gl)inicia();ant=performance.now()},{rootMargin:'60% 0px'});ojo.observe($('dentro'));addEventListener('resize',()=>gl_());
+// ---- comparar
+$('desl').oninput=e=>$('comp').style.setProperty('--x',e.target.value+'%');
+// ---- recorrido completo
+$('abre').onclick=()=>{const d=$('dlg');if(!d.querySelector('iframe')){const f=document.createElement('iframe');f.src='tour/index.html';f.title='Recorrido de la casa';d.append(f)}d.showModal();document.documentElement.style.overflow='hidden'};
+$('cierra').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{document.documentElement.style.overflow='';$('dlg').querySelector('iframe')?.remove()};
+mide();pide();cuadro();window.__s={get fr(){return cu.filter(Boolean).length}};
+}
+</script></body></html>
